@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Registration Form</title>
+
+<style>
+    body {
+        background: #0d0d0d;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 12px;
+        width: 350px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: cyan;
+    }
+
+    label {
+        font-size: 14px;
+        margin-top: 10px;
+        display: block;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: none;
+        font-size: 14px;
+    }
+
+    .gender-box {
+        margin-top: 5px;
+    }
+
+    .gender-box label {
+        display: inline-block;
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background: cyan;
+        color: black;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #00b3b3;
+    }
+
+    .success {
+        display: none;
+        margin-top: 20px;
+        text-align: center;
+        color: lime;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="regForm">
+
+        <label>Name:</label>
+        <input type="text" required>
+
+        <label>Age:</label>
+        <input type="number" min="1" max="120" required>
+
+        <label>Gender:</label>
+        <div class="gender-box">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Transgender"> Transgender</label>
+        </div>
+
+        <label>Date of Birth:</label>
+        <input type="date" required>
+
+        <label>College:</label>
+        <input type="text" required>
+
+        <label>Address:</label>
+        <textarea rows="3" required></textarea>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="success" id="successMsg">
+        Registered Successfully! ✔
+    </div>
+</div>
+
+<script>
+    document.getElementById("regForm").addEventListener("submit", function(event) {
+        event.preventDefault(); 
+        document.getElementById("successMsg").style.display = "block";
+    });
+</script>
+
+</body>
+</html>
